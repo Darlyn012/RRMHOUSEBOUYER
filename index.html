@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RRM HOUSE BUYER LLC - Bienes Raíces</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variables de color y estilos globales */
+        :root {
+            --verde-corporativo: #6DAB3B;
+            --azul-corporativo: #1A4C90;
+            --blanco: #FFFFFF;
+            --gris-claro: #F8F9FA;
+            --gris-medio: #E9ECEF;
+            --gris-oscuro: #212529;
+            --gris-texto: #495057;
+            --sombra: rgba(0, 0, 0, 0.08);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--blanco);
+            color: var(--gris-oscuro);
+            max-width: 500px;
+            margin: 0 auto;
+            min-height: 100vh;
+            box-shadow: 0 0 20px var(--sombra);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Header con logo */
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: var(--blanco);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--gris-medio);
+        }
+        
+        .logo-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .logo {
+            max-height: 60px;
+            width: auto;
+        }
+        
+        .language-selector {
+            position: absolute;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--gris-claro);
+            padding: 6px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--gris-oscuro);
+        }
+        
+        .language-selector i {
+            font-size: 11px;
+            color: var(--gris-texto);
+        }
+        
+        /* Sección superior con imagen */
+        .hero-section {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            width: 100%;
+            height: 100%;
+            background-image: url('Presentacion/img/bienesraices.jpg');
+            background-size: cover;
+            background-position: center;
+            filter: blur(3px);
+        }
+        
+        .profile-circle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid var(--blanco);
+            box-shadow: 0 5px 15px var(--sombra);
+            z-index: 10;
+            background-color: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+        }
+        
+        .profile-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        /* Información de la compañía */
+        .company-info {
+            text-align: center;
+            padding: 30px 20px 20px;
+            background-color: var(--blanco);
+        }
+        
+        .company-name {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 5px;
+            letter-spacing: 0.5px;
+            color: var(--azul-corporativo);
+        }
+        
+        .company-tagline {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--verde-corporativo);
+            margin-bottom: 15px;
+        }
+        
+        .company-description {
+            font-size: 14px;
+            color: var(--gris-texto);
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            max-width: 320px;
+            margin: 0 auto 10px;
+            line-height: 1.5;
+        }
+        
+        /* Botones de acción */
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 25px 20px;
+            background-color: var(--gris-claro);
+        }
+        
+        .action-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .action-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--verde-corporativo);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blanco);
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .action-circle:hover {
+            background-color: var(--azul-corporativo);
+            transform: scale(1.05);
+        }
+        
+        .action-text {
+            font-size: 12px;
+            color: var(--gris-texto);
+            font-weight: 500;
+        }
+        
+        /* Sección de propuestas */
+        .proposals-section {
+            padding: 30px 20px;
+            background-color: var(--blanco);
+        }
+        
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--azul-corporativo);
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background-color: var(--verde-corporativo);
+        }
+        
+        .proposal-card {
+            background-color: var(--gris-claro);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--azul-corporativo);
+            transition: all 0.3s ease;
+        }
+        
+        .proposal-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px var(--sombra);
+        }
+        
+        .proposal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--verde-corporativo);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .proposal-title i {
+            font-size: 14px;
+        }
+        
+        .proposal-text {
+            font-size: 14px;
+            color: var(--gris-texto);
+            line-height: 1.5;
+        }
+        
+        /* Sección sin crédito */
+        .no-credit-section {
+            padding: 30px 20px;
+            background-color: var(--gris-claro);
+        }
+        
+        .highlight-card {
+            background-color: var(--azul-corporativo);
+            border-radius: 10px;
+            padding: 25px;
+            color: var(--blanco);
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .highlight-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        /* Botón principal CTA */
+        .cta-container {
+            padding: 25px 20px;
+            background-color: var(--blanco);
+        }
+        
+        .main-cta {
+            width: 100%;
+            padding: 16px;
+            background-color: var(--verde-corporativo);
+            border: none;
+            border-radius: 30px;
+            color: var(--blanco);
+            font-weight: 700;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(109, 171, 59, 0.3);
+        }
+        
+        .main-cta:hover {
+            background-color: var(--azul-corporativo);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(26, 76, 144, 0.3);
+        }
+        
+        /* Información de contacto */
+        .contact-info {
+            padding: 20px;
+            background-color: var(--gris-claro);
+            text-align: center;
+            border-top: 1px solid var(--gris-medio);
+        }
+        
+        .contact-item {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .contact-item i {
+            color: var(--verde-corporativo);
+            font-size: 16px;
+            width: 20px;
+        }
+        
+        .contact-text {
+            font-size: 14px;
+            color: var(--gris-texto);
+        }
+        
+        /* Redes sociales con ícono de sitio web */
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            margin: 0 20px;
+        }
+        
+        .social-icon {
+            color: var(--gris-texto);
+            font-size: 20px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .social-icon:hover {
+            color: var(--verde-corporativo);
+            transform: translateY(-3px);
+        }
+        
+        /* Enlace inferior */
+        .link-container {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--gris-claro);
+            border-top: 1px solid var(--gris-medio);
+        }
+        
+        .site-link {
+            color: var(--azul-corporativo);
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .site-link:hover {
+            text-decoration: underline;
+        }
+        
+        /* Barra inferior */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            max-width: 500px;
+            background-color: var(--blanco);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid var(--gris-medio);
+            z-index: 100;
+        }
+        
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--verde-corporativo);
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .nav-item:hover {
+            color: var(--azul-corporativo);
+        }
+        
+        .nav-label {
+            font-size: 10px;
+            margin-top: 4px;
+            color: var(--gris-texto);
+        }
+        
+        /* Ajuste del contenido para la barra fija */
+        .content {
+            padding-bottom: 70px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 500px) {
+            body {
+                box-shadow: none;
+            }
+            
+            .action-buttons {
+                gap: 15px;
+            }
+            
+            .action-circle {
+                width: 55px;
+                height: 55px;
+                font-size: 22px;
+            }
+            
+            .profile-circle {
+                width: 130px;
+                height: 130px;
+            }
+            
+            .company-name {
+                font-size: 24px;
+            }
+            
+            .social-icons {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con logo -->
+    <header>
+        <div class="logo-container">
+            <!-- Logo RRM -->
+            <div class="logo-text" style="display: flex; align-items: center; gap: 10px;">
+                <div style="font-size: 28px; font-weight: 800; color: #1A4C90;">RRM</div>
+                <div style="font-size: 24px; font-weight: 300; color: #6DAB3B;">HOUSE BUYER LLC</div>
+            </div>
+        </div>
+        
+        <div class="language-selector" id="languageSelector">
+            <span id="currentLang">ES</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </header>
+    
+    <div class="content">
+        <!-- Sección superior con imagen -->
+        <section class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="profile-circle">
+<img src="img/logo.png" alt="RRM HOUSE BUYER LLC Logo" id="companyLogo">
+                </div>
+        </section>
+        
+        <!-- Información de la compañía -->
+        <section class="company-info">
+            <h2 class="company-name" id="companyName">RRM HOUSE BUYER LLC</h2>
+            <p class="company-tagline" id="companyTagline">Expertos en Bienes Raíces</p>
+            <p class="company-description" id="companyDescription">Compramos y vendemos propiedades con un servicio serio, transparente y personalizado, acompañándote en cada paso para que tu inversión sea segura y exitosa.</p>
+        </section>
+        
+        <!-- Botones de acción con información real -->
+        <section class="action-buttons">
+            <div class="action-button" id="call-btn">
+                <div class="action-circle">
+                    <i class="fas fa-phone"></i>
+                </div>
+                <span class="action-text" id="callText">Llamar</span>
+            </div>
+            
+            <div class="action-button" id="whatsapp-btn">
+                <div class="action-circle">
+                    <i class="fab fa-whatsapp"></i>
+                </div>
+                <span class="action-text" id="whatsappText">WhatsApp</span>
+            </div>
+            
+            <div class="action-button" id="email-btn">
+                <div class="action-circle">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                <span class="action-text" id="emailText">E-mail</span>
+            </div>
+        </section>
+        
+        <!-- Información de contacto real -->
+        <section class="contact-info">
+            <div class="contact-item">
+                <i class="fas fa-envelope"></i>
+                <span class="contact-text">rrmfuturebuyer@gmail.com</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span class="contact-text">(+1) 813 981 1665</span>
+            </div>
+            <div class="contact-item">
+                <i class="fas fa-phone"></i>
+                <span class="contact-text">(+1) 813 368 8732</span>
+            </div>
+        </section>
+        
+        <!-- Sección de propuestas -->
+        <section class="proposals-section">
+            <h2 class="section-title" id="proposalsTitle">Nuestras Propuestas</h2>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-check-circle"></i> <span id="option1Title">Opción 1 – Clara y confiable</span>
+                </div>
+                <p class="proposal-text" id="option1Text">Compramos y vendemos propiedades con un servicio serio, transparente y personalizado, acompañándote en cada paso para que tu inversión sea segura y exitosa.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-check-circle"></i> <span id="option2Title">Opción 2 – Cálida y confiable</span>
+                </div>
+                <p class="proposal-text" id="option2Text">Nos especializamos en la compra y venta de propiedades, ofreciendo confianza, experiencia y atención dedicada para ayudarte a tomar la mejor decisión.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-check-circle"></i> <span id="option3Title">Opción 3 – Moderna y clara</span>
+                </div>
+                <p class="proposal-text" id="option3Text">Compramos y vendemos propiedades, conectando personas con oportunidades inmobiliarias de valor.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-check-circle"></i> <span id="option4Title">Opción 4 – Breve y sofisticada</span>
+                </div>
+                <p class="proposal-text" id="option4Text">Compra y venta de propiedades con compromiso, confianza y resultados.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-check-circle"></i> <span id="option5Title">Opción 5 – Más cercana</span>
+                </div>
+                <p class="proposal-text" id="option5Text">Compramos y vendemos propiedades, haciendo que cada proceso sea sencillo, seguro y confiable.</p>
+            </div>
+        </section>
+        
+        <!-- Sección sin crédito -->
+        <section class="no-credit-section">
+            <div class="highlight-card">
+                <h3 class="highlight-title" id="noCreditTitle">Compra tu casa sin crédito</h3>
+                <p id="noCreditSubtitle">Te ayudamos a adquirir la propiedad ideal con o sin financiamiento bancario</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-home"></i> <span id="noCreditOption1Title">Opción 1 – Clara y confiable</span>
+                </div>
+                <p class="proposal-text" id="noCreditOption1Text">Para comprar tu casa no necesitas crédito. Con o sin crédito, te ayudamos a adquirir la propiedad ideal. Brindamos opciones de financiamiento accesibles y acompañamiento en todo el proceso.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-home"></i> <span id="noCreditOption2Title">Opción 2 – Elegante y atractiva</span>
+                </div>
+                <p class="proposal-text" id="noCreditOption2Text">Comprar tu casa es posible, aun sin crédito. Ya sea con o sin financiamiento bancario, te ofrecemos soluciones flexibles y financiamiento propio para hacer realidad tu sueño.</p>
+            </div>
+            
+            <div class="proposal-card">
+                <div class="proposal-title">
+                    <i class="fas fa-home"></i> <span id="noCreditOption3Title">Opción 3 – Cercana y motivadora</span>
+                </div>
+                <p class="proposal-text" id="noCreditOption3Text">No tener crédito no es un límite. Con o sin crédito, te ayudamos a comprar tu casa y te brindamos financiamiento para que des el paso con confianza y tranquilidad.</p>
+            </div>
+        </section>
+        
+        <!-- Botón principal CTA -->
+        <section class="cta-container">
+            <button class="main-cta" id="mainCta">CONSULTA GRATUITA DE PROPIEDADES</button>
+        </section>
+        
+        <!-- Redes sociales con ícono de sitio web -->
+        <section class="social-icons">
+            <a href="https://facebook.com" target="_blank" class="social-icon" title="Facebook">
+                <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://instagram.com" target="_blank" class="social-icon" title="Instagram">
+                <i class="fab fa-instagram"></i>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-icon" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://rrmhouse.com/" target="_blank" class="social-icon" title="Sitio Web" id="websiteIcon">
+                <i class="fas fa-globe"></i>
+            </a>
+        </section>
+        
+        <!-- Enlace inferior -->
+        <section class="link-container">
+            <a href="https://rrmhouse.com/" class="site-link" target="_blank" id="siteLink">https://rrmhouse.com/</a>
+        </section>
+    </div>
+    
+    <!-- Barra de navegación inferior -->
+    <nav class="bottom-nav">
+        <div class="nav-item" id="nav-location">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="nav-label" id="navLocationLabel">Ubicación</span>
+        </div>
+        <div class="nav-item" id="nav-card">
+            <i class="fas fa-id-card"></i>
+            <span class="nav-label" id="navCardLabel">Tarjeta</span>
+        </div>
+        <div class="nav-item" id="nav-home">
+            <i class="fas fa-home"></i>
+            <span class="nav-label" id="navHomeLabel">Inicio</span>
+        </div>
+    </nav>
+    
+    <script>
+        // Datos de traducción
+        const translations = {
+            es: {
+                // Textos generales
+                companyName: "RRM HOUSE BUYER LLC",
+                companyTagline: "Expertos en Bienes Raíces",
+                companyDescription: "Compramos y vendemos propiedades con un servicio serio, transparente y personalizado, acompañándote en cada paso para que tu inversión sea segura y exitosa.",
+                
+                // Botones de acción
+                callText: "Llamar",
+                whatsappText: "WhatsApp",
+                emailText: "E-mail",
+                
+                // Sección de propuestas
+                proposalsTitle: "Nuestras Propuestas",
+                option1Title: "Opción 1 – Clara y confiable",
+                option1Text: "Compramos y vendemos propiedades con un servicio serio, transparente y personalizado, acompañándote en cada paso para que tu inversión sea segura y exitosa.",
+                option2Title: "Opción 2 – Cálida y confiable",
+                option2Text: "Nos especializamos en la compra y venta de propiedades, ofreciendo confianza, experiencia y atención dedicada para ayudarte a tomar la mejor decisión.",
+                option3Title: "Opción 3 – Moderna y clara",
+                option3Text: "Compramos y vendemos propiedades, conectando personas con oportunidades inmobiliarias de valor.",
+                option4Title: "Opción 4 – Breve y sofisticada",
+                option4Text: "Compra y venta de propiedades con compromiso, confianza y resultados.",
+                option5Title: "Opción 5 – Más cercana",
+                option5Text: "Compramos y vendemos propiedades, haciendo que cada proceso sea sencillo, seguro y confiable.",
+                
+                // Sección sin crédito
+                noCreditTitle: "Compra tu casa sin crédito",
+                noCreditSubtitle: "Te ayudamos a adquirir la propiedad ideal con o sin financiamiento bancario",
+                noCreditOption1Title: "Opción 1 – Clara y confiable",
+                noCreditOption1Text: "Para comprar tu casa no necesitas crédito. Con o sin crédito, te ayudamos a adquirir la propiedad ideal. Brindamos opciones de financiamiento accesibles y acompañamiento en todo el proceso.",
+                noCreditOption2Title: "Opción 2 – Elegante y atractiva",
+                noCreditOption2Text: "Comprar tu casa es posible, aun sin crédito. Ya sea con o sin financiamiento bancario, te ofrecemos soluciones flexibles y financiamiento propio para hacer realidad tu sueño.",
+                noCreditOption3Title: "Opción 3 – Cercana y motivadora",
+                noCreditOption3Text: "No tener crédito no es un límite. Con o sin crédito, te ayudamos a comprar tu casa y te brindamos financiamiento para que des el paso con confianza y tranquilidad.",
+                
+                // CTA
+                mainCta: "CONSULTA GRATUITA DE PROPIEDADES",
+                
+                // Navegación
+                navLocationLabel: "Ubicación",
+                navCardLabel: "Tarjeta",
+                navHomeLabel: "Inicio",
+                
+                // Sitio web
+                siteLink: "https://rrmhouse.com/"
+            },
+            en: {
+                // General texts
+                companyName: "RRM HOUSE BUYER LLC",
+                companyTagline: "Real Estate Experts",
+                companyDescription: "We buy and sell properties with serious, transparent and personalized service, accompanying you at every step so your investment is safe and successful.",
+                
+                // Action buttons
+                callText: "Call",
+                whatsappText: "WhatsApp",
+                emailText: "E-mail",
+                
+                // Proposals section
+                proposalsTitle: "Our Proposals",
+                option1Title: "Option 1 – Clear and reliable",
+                option1Text: "We buy and sell properties with serious, transparent and personalized service, accompanying you at every step so your investment is safe and successful.",
+                option2Title: "Option 2 – Warm and reliable",
+                option2Text: "We specialize in buying and selling properties, offering trust, experience and dedicated attention to help you make the best decision.",
+                option3Title: "Option 3 – Modern and clear",
+                option3Text: "We buy and sell properties, connecting people with valuable real estate opportunities.",
+                option4Title: "Option 4 – Brief and sophisticated",
+                option4Text: "Property purchase and sale with commitment, trust and results.",
+                option5Title: "Option 5 – More approachable",
+                option5Text: "We buy and sell properties, making each process simple, safe and reliable.",
+                
+                // No credit section
+                noCreditTitle: "Buy your house without credit",
+                noCreditSubtitle: "We help you acquire the ideal property with or without bank financing",
+                noCreditOption1Title: "Option 1 – Clear and reliable",
+                noCreditOption1Text: "You don't need credit to buy your house. With or without credit, we help you acquire the ideal property. We provide accessible financing options and support throughout the process.",
+                noCreditOption2Title: "Option 2 – Elegant and attractive",
+                noCreditOption2Text: "Buying your house is possible, even without credit. Whether with or without bank financing, we offer flexible solutions and our own financing to make your dream come true.",
+                noCreditOption3Title: "Option 3 – Close and motivating",
+                noCreditOption3Text: "Not having credit is not a limit. With or without credit, we help you buy your house and provide you with financing so you can take the step with confidence and peace of mind.",
+                
+                // CTA
+                mainCta: "FREE PROPERTY CONSULTATION",
+                
+                // Navigation
+                navLocationLabel: "Location",
+                navCardLabel: "Card",
+                navHomeLabel: "Home",
+                
+                // Website
+                siteLink: "https://rrmhouse.com/"
+            }
+        };
+        
+        // Estado actual del idioma
+        let currentLanguage = 'es';
+        
+        // Funcionalidad para cambiar idioma
+        document.getElementById('languageSelector').addEventListener('click', function() {
+            // Cambiar idioma
+            currentLanguage = currentLanguage === 'es' ? 'en' : 'es';
+            
+            // Actualizar texto del selector
+            document.getElementById('currentLang').textContent = currentLanguage.toUpperCase();
+            
+            // Aplicar traducciones
+            applyTranslations(currentLanguage);
+        });
+        
+        // Función para aplicar traducciones
+        function applyTranslations(lang) {
+            const t = translations[lang];
+            
+            // Aplicar todas las traducciones
+            Object.keys(t).forEach(key => {
+                const element = document.getElementById(key);
+                if (element) {
+                    if (key === 'siteLink') {
+                        element.textContent = t[key];
+                        element.href = t[key];
+                    } else {
+                        element.textContent = t[key];
+                    }
+                }
+            });
+        }
+        
+        // Funcionalidad para los botones de acción
+        document.getElementById('call-btn').addEventListener('click', function() {
+            const phoneNumber = "+18139811665";
+            if (confirm(`${currentLanguage === 'es' ? '¿Llamar a' : 'Call'} RRM HOUSE BUYER LLC?\n${phoneNumber}`)) {
+                window.location.href = `tel:${phoneNumber}`;
+            }
+        });
+        
+        document.getElementById('whatsapp-btn').addEventListener('click', function() {
+            const phoneNumber = "+18139811665";
+            const message = currentLanguage === 'es' 
+                ? "Hola, estoy interesado en los servicios de RRM HOUSE BUYER LLC" 
+                : "Hello, I'm interested in RRM HOUSE BUYER LLC services";
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        });
+        
+        document.getElementById('email-btn').addEventListener('click', function() {
+            const subject = currentLanguage === 'es' 
+                ? "Consulta RRM HOUSE BUYER LLC" 
+                : "RRM HOUSE BUYER LLC Inquiry";
+            const body = currentLanguage === 'es'
+                ? "Hola, estoy interesado en sus servicios de bienes raíces."
+                : "Hello, I'm interested in your real estate services.";
+            window.location.href = `mailto:rrmfuturebuyer@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+        
+        // Funcionalidad para el botón CTA
+        document.getElementById('mainCta').addEventListener('click', function() {
+            window.open('https://rrmhouse.com/contact', '_blank');
+        });
+        
+        // Funcionalidad para los elementos de la barra de navegación
+        document.getElementById('nav-location').addEventListener('click', function() {
+                        window.open('https://rrmhouse.com/contact-us/', '_blank');
+
+ 
+        });
+        
+        document.getElementById('nav-card').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+        
+        document.getElementById('nav-home').addEventListener('click', function() {
+            window.open('https://rrmhouse.com/', '_blank');
+        });
+        
+        // Funcionalidad para el ícono del sitio web
+        document.getElementById('websiteIcon').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.open('https://rrmhouse.com/', '_blank');
+        });
+        
+        // Efecto de scroll suave para las tarjetas de propuestas
+        document.querySelectorAll('.proposal-card').forEach(card => {
+            card.addEventListener('click', function() {
+                this.style.backgroundColor = '#f0f7ff';
+                setTimeout(() => {
+                    this.style.backgroundColor = '';
+                }, 300);
+            });
+        });
+        
+        // Manejo de imágenes locales
+        document.getElementById('companyLogo').onerror = function() {
+            // Si no se encuentra la imagen local, usar una alternativa
+            this.src = "data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3e%3crect width='200' height='200' fill='%231A4C90'/%3e%3ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='40' fill='white'%3eRRM%3c/text%3e%3ctext x='50%25' y='70%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='20' fill='%236DAB3B'%3eHOUSE BUYER%3c/text%3e%3c/svg%3e";
+            this.alt = "RRM HOUSE BUYER LLC Logo - Alternative";
+        };
+        
+        // Estilo del fondo de hero si no carga la imagen local
+        const heroBg = document.querySelector('.hero-bg');
+        heroBg.onerror = function() {
+            this.style.backgroundImage = "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=773&q=80')";
+        };
+        
+        // Forzar carga de imagen de fondo
+        setTimeout(() => {
+            if (heroBg.style.backgroundImage === '' || heroBg.style.backgroundImage === 'none') {
+                // Intentar cargar la imagen local
+                heroBg.style.backgroundImage = "url('Presentacion/img/bienesraices.jpg')";
+                
+                // Si falla, usar alternativa
+                setTimeout(() => {
+                    const bgImg = new Image();
+                    bgImg.src = 'Presentacion/img/bienesraices.jpg';
+                    bgImg.onerror = function() {
+                        heroBg.style.backgroundImage = "url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=773&q=80')";
+                    };
+                }, 100);
+            }
+        }, 100);
+        
+        // Precargar imágenes locales
+        window.addEventListener('load', function() {
+            // Precargar logo
+            const logoImg = new Image();
+            logoImg.src = 'Presentacion/img/logo.png';
+            
+            // Precargar imagen de fondo
+            const bgImg = new Image();
+            bgImg.src = 'Presentacion/img/bienesraices.jpg';
+        });
+    </script>
+</body>
+</html>
